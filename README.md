@@ -28,7 +28,7 @@ The platform targets these processor architectures:
 
 ## Operating System Targets
 
-- XISS
+- XISS OSs
 - Windows
 - Linux
 
@@ -54,8 +54,6 @@ The platform is organized into independent components, allowing its SDK, APIs, r
 IXS Platform is under active development.
 
 Some components have initial implementations or development packages, while others are still being developed and integrated. API declarations do not necessarily represent fully implemented runtime functionality.
-
-The project is not yet a production-ready application platform. Compatibility, security, and execution behavior require further implementation and testing.
 
 ## License
 
