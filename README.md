@@ -28,7 +28,7 @@ The platform targets these processor architectures:
 
 ## Operating System Targets
 
-- XISS OSs
+- XISS OS's
 - Windows
 - Linux
 
