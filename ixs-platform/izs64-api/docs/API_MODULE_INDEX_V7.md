@@ -1,0 +1,83 @@
+# IZS64 v7 Module Index
+
+- `system_configuration`: System Configuration Engine
+- `service_lifecycle`: Service Lifecycle
+- `dependency_resolver`: System Dependency Resolver
+- `resource_accounting`: Resource Accounting
+- `kernel_event_management`: Kernel Event Management
+- `state_snapshots`: System State Snapshots
+- `boot_diagnostics`: Boot Diagnostics
+- `firmware_configuration`: Firmware Configuration
+- `runtime_environment`: Runtime Environment
+- `compatibility_database`: System Compatibility Database
+- `file_metadata`: Advanced File Metadata
+- `filesystem_transactions`: Filesystem Transactions
+- `file_deduplication`: File Deduplication
+- `storage_pool`: Storage Pool Management
+- `volume_encryption`: Volume Encryption Management
+- `snapshot_management`: Snapshot Management
+- `archive_formats`: Archive and Container Formats
+- `file_search_index`: File Search Index
+- `storage_performance`: Storage Performance Analysis
+- `network_filesystem`: Network Filesystem Integration
+- `gpu_scheduling`: GPU Scheduling
+- `gpu_memory`: GPU Memory Management
+- `hdr_pipeline`: HDR and Color Pipeline
+- `display_calibration`: Display Calibration
+- `audio_graph`: Audio Processing Graph
+- `spatial_audio`: Spatial Audio
+- `media_streaming`: Media Streaming
+- `video_capture`: Video Capture Pipeline
+- `media_metadata`: Media Metadata
+- `subtitle_caption`: Subtitle and Caption Engine
+- `advanced_dns`: Advanced DNS
+- `network_quality`: Network Quality Management
+- `interface_diagnostics`: Network Interface Diagnostics
+- `secure_sessions`: Secure Session Protocols
+- `traffic_classification`: Network Traffic Classification
+- `proxy_management`: Proxy Management
+- `network_failover`: Network Failover
+- `service_discovery`: Service Discovery
+- `time_synchronization`: Network Time Synchronization
+- `distributed_communication`: Distributed Communication
+- `application_manifest`: Application Manifest Engine
+- `runtime_introspection`: Runtime Introspection
+- `dynamic_modules`: Dynamic Module Management
+- `plugin_lifecycle`: Plugin Lifecycle
+- `symbol_database`: Developer Symbol Database
+- `debugger_extensions`: Debugger Extensions
+- `application_profiling`: Application Profiling
+- `automated_testing`: Automated Testing
+- `compatibility_testing`: Compatibility Testing
+- `sdk_packages`: SDK Package Management
+- `window_state`: Window State Engine
+- `display_coordination`: Multi-Display Coordination
+- `gesture_recognition`: Gesture Recognition
+- `haptic_feedback`: Haptic Feedback
+- `input_calibration`: Input Device Calibration
+- `keyboard_layout`: Keyboard Layout Engine
+- `sensor_fusion`: Sensor Fusion
+- `device_capabilities`: Device Capability Discovery
+- `peripheral_management`: Peripheral Management
+- `accessibility_automation`: Accessibility Automation
+- `security_audit`: Security Audit Engine
+- `trust_policy`: Trust Policy Evaluation
+- `application_integrity`: Application Integrity
+- `session_security`: Secure Session Management
+- `permission_history`: Privacy Permission History
+- `certificate_lifecycle`: Certificate Lifecycle
+- `key_rotation`: Key Rotation Management
+- `incident_reporting`: Security Incident Reporting
+- `sandboxed_ipc`: Sandboxed IPC
+- `compliance_evaluation`: Security Compliance Evaluation
+- `scientific_computing`: Scientific Computing
+- `ml_runtime`: Machine Learning Runtime
+- `numerical_analysis`: Numerical Analysis
+- `workflow_automation`: Workflow Automation
+- `benchmarking`: Benchmarking Framework
+- `query_optimization`: Database Query Optimization
+- `transaction_management`: Transaction Management
+- `gis_processing`: GIS Processing
+- `robotics_runtime`: Robotics Runtime
+- `cad_geometry`: CAD Geometry Processing
+- `catalog`: Catalog discovery and ABI negotiation

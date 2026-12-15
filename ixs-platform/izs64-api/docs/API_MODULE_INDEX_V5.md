@@ -1,0 +1,22 @@
+# IZS64 Header Index v5
+
+- `biometric.h`: Biometric Framework
+- `certificates.h`: Identity and Certificate Services
+- `hardware_security.h`: Hardware Security Services
+- `filesystem_security.h`: Filesystem Security
+- `network_security.h`: Network Security
+- `licensing.h`: Digital Rights and Licensing
+- `content_protection.h`: Content Protection
+- `speech.h`: Speech Framework
+- `accessibility_advanced.h`: Advanced Accessibility
+- `language.h`: Translation and Language Services
+- `location.h`: Location Framework
+- `bluetooth_le.h`: Bluetooth LE Advanced
+- `usb4.h`: USB-C and High-Speed Interconnect
+- `power_optimization.h`: Power Optimization
+- `app_compatibility.h`: Application Compatibility
+- `migration_services.h`: Application and Data Migration
+- `debugging.h`: Developer Debugging and Profiling
+- `testing.h`: Testing and Fuzzing Framework
+- `international_text.h`: International Text and Typography
+- `distributed_security.h`: Distributed Identity and Security

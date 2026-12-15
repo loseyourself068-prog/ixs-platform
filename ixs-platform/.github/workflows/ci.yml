@@ -1,0 +1,104 @@
+name: IXS host toolkit CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux-gcc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config python3
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: CTest
+        run: ctest --test-dir build --output-on-failure
+      - name: ICZ/IYS reference tests
+        run: python3 sdk/tests/test_container.py
+      - name: Install SDK
+        run: cmake --install build --prefix "$RUNNER_TEMP/ixs-install"
+      - name: Build installed SDK consumer
+        run: |
+          cmake -S sdk/tests/cmake_consumer -B "$RUNNER_TEMP/ixs-consumer-build" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ixs-install"
+          cmake --build "$RUNNER_TEMP/ixs-consumer-build" --parallel 2
+
+  linux-sanitizers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config python3
+      - name: Configure with ASan and UBSan
+        run: cmake -S . -B build-sanitized -DCMAKE_BUILD_TYPE=Debug -DIXS_ENABLE_SANITIZERS=ON -DIXS_BUILD_EXAMPLES=OFF
+      - name: Build
+        run: cmake --build build-sanitized --parallel 2
+      - name: CTest
+        env:
+          ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: ctest --test-dir build-sanitized --output-on-failure
+      - name: ICZ/IYS reference tests
+        run: python3 sdk/tests/test_container.py
+
+  linux-cross-architecture:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, riscv64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test under QEMU user emulation
+        uses: uraimo/run-on-arch-action@v2
+        with:
+          arch: ${{ matrix.arch }}
+          distro: ubuntu22.04
+          githubToken: ${{ github.token }}
+          install: |
+            apt-get update
+            apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config python3
+          run: |
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DIXS_BUILD_EXAMPLES=OFF
+            cmake --build build --parallel 2
+            ctest --test-dir build --output-on-failure
+            python3 sdk/tests/test_container.py
+
+  windows-mingw:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-openssl
+            mingw-w64-x86_64-zlib
+            mingw-w64-x86_64-json-c
+            mingw-w64-x86_64-pkgconf
+            make
+            python
+      - name: Configure
+        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DIXS_BUILD_EXAMPLES=OFF
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: CTest
+        run: ctest --test-dir build --output-on-failure
+      - name: ICZ/IYS reference tests
+        run: python3 sdk/tests/test_container.py
+      - name: Install SDK
+        run: cmake --install build --prefix "$RUNNER_TEMP/ixs-install"
+      - name: Build installed SDK consumer
+        run: |
+          cmake -S sdk/tests/cmake_consumer -B "$RUNNER_TEMP/ixs-consumer-build" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ixs-install"
+          cmake --build "$RUNNER_TEMP/ixs-consumer-build" --parallel 2
