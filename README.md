@@ -1,5 +1,4 @@
-# IXS Platform
-# iss eXecutable standard
+# IXS Platform : iss eXecutable standard
 
 ### The Executable Platform for the XISS Ecosystem
 
