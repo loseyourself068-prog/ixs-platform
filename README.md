@@ -588,7 +588,7 @@ Security reports should include:
 
 ## License
 
-The project's license is defined by the license file distributed in the repository.
+The repository-root `LICENSE` and this project's `COPYING` file contain the GNU General Public License, version 2. See the accompanying license notices for the applicable terms.
 
 Do not assume that every third-party dependency uses the same license as IXS Platform.
 
