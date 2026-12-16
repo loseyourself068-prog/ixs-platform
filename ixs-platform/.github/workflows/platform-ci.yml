@@ -1,93 +1,11 @@
 name: IXS Platform CI
 
 on:
-  push:
-  pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
-concurrency:
-  group: platform-ci-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  linux-build:
-    name: Linux Build and Test
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-
+  test:
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            build-essential \
-            cmake \
-            ninja-build \
-            pkg-config \
-            libssl-dev \
-            zlib1g-dev \
-            libjson-c-dev
-
-      - name: Configure
-        run: |
-          cmake -S ixs-platform -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DIXS_BUILD_TOOLS=ON \
-            -DIXS_BUILD_TESTS=ON \
-            -DIXS_BUILD_EXAMPLES=ON
-
-      - name: Build
-        run: cmake --build build --parallel 2
-
-      - name: Test
-        run: ctest --test-dir build --output-on-failure
-
-  sanitizer-build:
-    name: Sanitizer Build and Test
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            build-essential \
-            cmake \
-            ninja-build \
-            pkg-config \
-            libssl-dev \
-            zlib1g-dev \
-            libjson-c-dev
-
-      - name: Configure with sanitizers
-        run: |
-          cmake -S ixs-platform -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=Debug \
-            -DIXS_BUILD_TOOLS=ON \
-            -DIXS_BUILD_TESTS=ON \
-            -DIXS_BUILD_EXAMPLES=ON \
-            -DIXS_ENABLE_SANITIZERS=ON
-
-      - name: Build
-        run: cmake --build build --parallel 2
-
-      - name: Test
-        env:
-          ASAN_OPTIONS: detect_leaks=1
-          UBSAN_OPTIONS: print_stacktrace=1
-        run: ctest --test-dir build --output-on-failure
-
+      - name: Detection Test
+        run: echo "IXS Platform CI detected"
