@@ -273,11 +273,9 @@ The exact compiler and dependency versions should be taken from the build config
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/USERNAME/ixs-platform.git
-cd ixs-platform
+git clone https://github.com/loseyourself068-prog/ixs-platform.git
+cd ixs-platform/ixs-platform
 ```
-
-Replace `USERNAME` with the actual GitHub account or organization.
 
 ### 2. Configure the project
 
