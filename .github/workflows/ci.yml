@@ -13,18 +13,18 @@ jobs:
       - name: Install build dependencies
         run: sudo apt-get update && sudo apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config python3
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S ixs-platform -B build -DCMAKE_BUILD_TYPE=Release
       - name: Build
         run: cmake --build build --parallel 2
       - name: CTest
         run: ctest --test-dir build --output-on-failure
       - name: ICZ/IYS reference tests
-        run: python3 sdk/tests/test_container.py
+        run: python3 ixs-platform/sdk/tests/test_container.py
       - name: Install SDK
         run: cmake --install build --prefix "$RUNNER_TEMP/ixs-install"
       - name: Build installed SDK consumer
         run: |
-          cmake -S sdk/tests/cmake_consumer -B "$RUNNER_TEMP/ixs-consumer-build" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ixs-install"
+          cmake -S ixs-platform/sdk/tests/cmake_consumer -B "$RUNNER_TEMP/ixs-consumer-build" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ixs-install"
           cmake --build "$RUNNER_TEMP/ixs-consumer-build" --parallel 2
 
   linux-sanitizers:
@@ -34,7 +34,7 @@ jobs:
       - name: Install build dependencies
         run: sudo apt-get update && sudo apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config python3
       - name: Configure with ASan and UBSan
-        run: cmake -S . -B build-sanitized -DCMAKE_BUILD_TYPE=Debug -DIXS_ENABLE_SANITIZERS=ON -DIXS_BUILD_EXAMPLES=OFF
+        run: cmake -S ixs-platform -B build-sanitized -DCMAKE_BUILD_TYPE=Debug -DIXS_ENABLE_SANITIZERS=ON -DIXS_BUILD_EXAMPLES=OFF
       - name: Build
         run: cmake --build build-sanitized --parallel 2
       - name: CTest
@@ -43,7 +43,7 @@ jobs:
           UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
         run: ctest --test-dir build-sanitized --output-on-failure
       - name: ICZ/IYS reference tests
-        run: python3 sdk/tests/test_container.py
+        run: python3 ixs-platform/sdk/tests/test_container.py
 
   linux-cross-architecture:
     runs-on: ubuntu-latest
@@ -63,10 +63,10 @@ jobs:
             apt-get update
             apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config python3
           run: |
-            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DIXS_BUILD_EXAMPLES=OFF
+            cmake -S ixs-platform -B build -DCMAKE_BUILD_TYPE=Release -DIXS_BUILD_EXAMPLES=OFF
             cmake --build build --parallel 2
             ctest --test-dir build --output-on-failure
-            python3 sdk/tests/test_container.py
+            python3 ixs-platform/sdk/tests/test_container.py
 
   windows-mingw:
     runs-on: windows-latest
@@ -89,16 +89,16 @@ jobs:
             make
             python
       - name: Configure
-        run: cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DIXS_BUILD_EXAMPLES=OFF
+        run: cmake -S ixs-platform -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DIXS_BUILD_EXAMPLES=OFF
       - name: Build
         run: cmake --build build --parallel 2
       - name: CTest
         run: ctest --test-dir build --output-on-failure
       - name: ICZ/IYS reference tests
-        run: python3 sdk/tests/test_container.py
+        run: python3 ixs-platform/sdk/tests/test_container.py
       - name: Install SDK
         run: cmake --install build --prefix "$RUNNER_TEMP/ixs-install"
       - name: Build installed SDK consumer
         run: |
-          cmake -S sdk/tests/cmake_consumer -B "$RUNNER_TEMP/ixs-consumer-build" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ixs-install"
+          cmake -S ixs-platform/sdk/tests/cmake_consumer -B "$RUNNER_TEMP/ixs-consumer-build" -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/ixs-install"
           cmake --build "$RUNNER_TEMP/ixs-consumer-build" --parallel 2
