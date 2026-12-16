@@ -9,7 +9,7 @@ jobs:
   linux-gcc:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install build dependencies
         run: sudo apt-get update && sudo apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config python3
       - name: Configure
@@ -30,7 +30,7 @@ jobs:
   linux-sanitizers:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install build dependencies
         run: sudo apt-get update && sudo apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config python3
       - name: Configure with ASan and UBSan
@@ -52,7 +52,7 @@ jobs:
       matrix:
         arch: [aarch64, riscv64]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build and test under QEMU user emulation
         uses: uraimo/run-on-arch-action@v2
         with:
@@ -74,7 +74,7 @@ jobs:
       run:
         shell: msys2 {0}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
