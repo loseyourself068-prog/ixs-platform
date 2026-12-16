@@ -25,6 +25,6 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y cmake g++ libssl-dev zlib1g-dev libjson-c-dev pkg-config
       - name: Build
         run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DIXS_BUILD_EXAMPLES=OFF
+          cmake -S ixs-platform -B build -DCMAKE_BUILD_TYPE=Release -DIXS_BUILD_EXAMPLES=OFF
           cmake --build build --parallel 2
       - uses: github/codeql-action/analyze@v3
