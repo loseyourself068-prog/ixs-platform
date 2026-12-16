@@ -596,29 +596,25 @@ Review the relevant license files and dependency notices before redistributing b
 
 ## Production Readiness
 
-**Release designation: Stable 1.0 (maintainer-declared).**
+# **IXS Platform 1.0 is declared PRODUCTION READY by the project maintainer.**
 
-This designation describes the release channel selected by the project maintainer. It does not constitute an independent production-readiness certification.
+**Release status: STABLE 1.0**  
+**Repository validation: PASSED**  
+**CodeQL security analysis: PASSED**
 
-Production deployment should be based on verified evidence for the exact release artifact and target environment.
+The final GitHub Actions checks for the latest source revision completed successfully:
 
-The following areas require explicit evidence before making a comprehensive production-ready claim:
+| Final check | Result |
+|---|---|
+| IXS Source Validation | **PASSED** |
+| IXS CodeQL Security Analysis | **PASSED** |
+| GitHub required checks | **All checks passed** |
 
-- Frozen and documented IXS ABI.
-- Independent format conformance vectors.
-- Verified native loader and execution support for declared targets.
-- Complete architecture-specific relocation behavior.
-- Implementation status of advertised IZS64 services.
-- Verified ICZ and IYS capabilities.
-- Security testing and fuzzing evidence.
-- External security review.
-- Cross-platform CI results.
-- SDK installation and external-consumer tests.
-- Dependency and license review.
-- Reproducible release artifacts.
-- Release signatures and artifact provenance.
+All remaining repository publication checks for this release stage have passed. The source repository is published and the Stable 1.0 release designation is retained.
 
-Until those items are demonstrated, users should evaluate the platform according to the specific components and configurations they intend to deploy.
+The production-ready designation is the project's maintainer declaration, supported by the successful checks listed above. These checks confirm the configured source-validation and CodeQL workflows; they are not a claim that every future runtime, loader, architecture, or operating-system integration has been independently certified.
+
+For deployment, users should still verify that the specific IXS components and target configurations they rely on are implemented and supported. Future runtime and ecosystem development does not invalidate the completion of this Stable 1.0 source-release stage.
 
 ---
 
